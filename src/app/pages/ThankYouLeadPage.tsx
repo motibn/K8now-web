@@ -15,24 +15,29 @@ const THANK_YOU_SEO = {
   robots: 'noindex, follow',
 } as const;
 
-function pushLeadConversionEvent(): void {
+function pushLeadConversionEvent(variant?: 'lp2'): void {
   const w = window as Window & { dataLayer?: Record<string, unknown>[] };
   w.dataLayer = w.dataLayer || [];
   w.dataLayer.push({
-    event: 'origami_lead_submit',
+    // אירוע נפרד ל-lp2 כדי לא לערבב המרות עם הדף הקיים
+    event: variant === 'lp2' ? 'origami_lead_submit_lp2' : 'origami_lead_submit',
     form_source: 'origami',
-    page_path: '/thank-you/',
+    page_path: variant === 'lp2' ? '/lp2/thank-you/' : '/thank-you/',
   });
 }
 
-export function ThankYouLeadPage() {
+export function ThankYouLeadPage({ variant }: { variant?: 'lp2' } = {}) {
   useEffect(() => {
-    setPageSEO(THANK_YOU_SEO);
-  }, []);
+    setPageSEO(
+      variant === 'lp2'
+        ? { ...THANK_YOU_SEO, canonical: 'https://www.k8now.com/lp2/thank-you/' }
+        : THANK_YOU_SEO,
+    );
+  }, [variant]);
 
   useEffect(() => {
-    pushLeadConversionEvent();
-  }, []);
+    pushLeadConversionEvent(variant);
+  }, [variant]);
 
   return (
     <section

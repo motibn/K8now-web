@@ -67,6 +67,8 @@ export default defineConfig({
     spaPreviewFallback(),
     copySpaRouteIndexHtml([
       'thank-you',
+      'lp2',
+      'lp2/thank-you',
       'hi-tech',
       'hi-tech/thank-you',
       'hi-tech/jobs',

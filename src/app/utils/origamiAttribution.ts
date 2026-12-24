@@ -106,6 +106,11 @@ function readAttributionFromUrl(): Record<string, string> {
     out.utm_medium = resolveUtmMedium(inferred.utm_medium);
   }
 
+  // סימון לידים שהגיעו מ-/lp2 כשאין קמפיין בכתובת
+  if (!out.utm_campaign && window.location.pathname.startsWith('/lp2')) {
+    out.utm_campaign = 'lp2';
+  }
+
   return out;
 }
 

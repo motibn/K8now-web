@@ -18,6 +18,8 @@ import { MusicNav } from './k8music/MusicNav';
 import { MusicFooter } from './k8music/MusicFooter';
 import { KM } from './k8music/tokens';
 import { AdminRoutes } from './admin/AdminRoutes';
+import { Lp2Page } from './lp2/Lp2Page';
+import { Lp2Nav } from './lp2/Lp2Nav';
 import '../styles/hi-tech-fonts.css';
 
 // TikTok SVG icon (not in lucide-react)
@@ -45,7 +47,9 @@ const Footer = ({
   onTermsClick,
   onPrivacyClick,
   onAccessibilityClick,
+  lp2 = false,
 }: {
+  lp2?: boolean;
   onTermsClick: () => void;
   onPrivacyClick: () => void;
   onAccessibilityClick: () => void;
@@ -107,14 +111,21 @@ const Footer = ({
             <div style={{ fontSize: '11px', fontWeight: 700, color: '#8aaa78', letterSpacing: '0.5px', marginBottom: '12px' }}>
               הדף
             </div>
-            {[
+            {(lp2 ? [
+              { label: 'החיים כאן', href: '#life' },
+              { label: 'הטבות מס', href: '#tax' },
+              { label: 'סיפורים', href: '#stories' },
+              { label: 'שאלות', href: '#faq' },
+              { label: 'מפגשים', href: '#meetups' },
+              { label: 'צרו קשר', href: '#contact' },
+            ] : [
               { label: 'דף הבית', href: '/' },
               { label: 'שאלות נפוצות', href: '/#faq' },
               { label: 'סיפורים', href: '/#testimonials' },
               { label: 'למה עכשיו', href: '/#why-now' },
               { label: 'איך זה עובד', href: '/#process' },
               { label: 'צרו קשר', href: '/#contact' },
-            ].map(({ label, href }) => (
+            ]).map(({ label, href }) => (
               <div key={label} style={{ marginBottom: '8px' }}>
                 <a
                   href={href}
@@ -293,6 +304,7 @@ function AppContent() {
   const isHiTech = location.pathname.startsWith('/hi-tech');
   const isK8Music = location.pathname.startsWith('/k8music');
   const isAdmin = location.pathname.startsWith('/admin');
+  const isLp2 = location.pathname.startsWith('/lp2');
 
   useEffect(() => {
     document.documentElement.setAttribute('dir', 'rtl');
@@ -403,8 +415,8 @@ function AppContent() {
       style={{
         position: 'relative',
         fontFamily: "'Heebo', 'Arial', sans-serif",
-        overflowX: 'hidden',
-        background: '#f2e8d5',
+        overflowX: isLp2 ? 'clip' : 'hidden',
+        background: isLp2 ? '#f6f0e3' : '#f2e8d5',
         minHeight: '100vh',
       }}
     >
@@ -416,17 +428,20 @@ function AppContent() {
         דלג לתוכן
       </a>
 
-      <Navigation />
+      {isLp2 ? <Lp2Nav /> : <Navigation />}
 
       <main id="main-content" tabIndex={-1} style={{ position: 'relative', outline: 'none' }}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/thank-you" element={<ThankYouLeadPage />} />
           <Route path="/thank-you/" element={<ThankYouLeadPage />} />
+          <Route path="/lp2" element={<Lp2Page />} />
+          <Route path="/lp2/thank-you" element={<ThankYouLeadPage variant="lp2" />} />
         </Routes>
       </main>
 
       <Footer
+        lp2={isLp2}
         onTermsClick={openTerms}
         onPrivacyClick={openPrivacy}
         onAccessibilityClick={openAccessibility}
