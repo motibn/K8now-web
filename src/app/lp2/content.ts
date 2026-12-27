@@ -62,7 +62,7 @@ export const MEETUP_GROUPS = [
   {
     city: 'tlv',
     title: 'מפגש היכרות בתל אביב',
-    text: 'ערב היכרות עם העיר ועם הצוות, ומקום לכל השאלות לפני שמצפינים.',
+    text: 'שומעים על העיר, פוגשים את הצוות ושואלים כל מה שרוצים, לפני שמצפינים.',
     dates: [
       { date: '2027-01-25', url: 'https://event.k8now.com/r/--2501--' },
       { date: '2027-02-15', url: 'https://event.k8now.com/r/--1502' },
@@ -70,7 +70,7 @@ export const MEETUP_GROUPS = [
   },
   {
     city: 'k8',
-    title: 'ביקור חווייתי בקריית שמונה',
+    title: 'מפגש משפחות בקריית שמונה',
     text: 'באים לראות מקרוב: את העיר, את הסביבה ואת האנשים.',
     dates: [
       { date: '2027-01-08', url: 'https://event.k8now.com/r/--080127' },
