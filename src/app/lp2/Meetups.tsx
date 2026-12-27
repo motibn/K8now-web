@@ -1,3 +1,4 @@
+import { withAttribution } from '../utils/origamiAttribution';
 import { MEETUP_GROUPS } from './content';
 
 /** היום לפי שעון ישראל, בפורמט YYYY-MM-DD */
@@ -31,7 +32,7 @@ export function Meetups() {
                 <ul className="lp2-dates">
                   {g.upcoming.map((m) => (
                     <li key={m.date}>
-                      <a href={m.url} target="_blank" rel="noopener noreferrer" onClick={() => track(m.date, g.city)}
+                      <a href={withAttribution(m.url)} target="_blank" rel="noopener noreferrer" onClick={() => track(m.date, g.city)}
                         aria-label={`הרשמה ל${g.title}, ${part(m.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}, נפתח בחלון חדש`}>
                         <span className="lp2-date-month">{part(m.date, { month: 'long' })}</span>
                         <strong>{part(m.date, { day: 'numeric' })}</strong>

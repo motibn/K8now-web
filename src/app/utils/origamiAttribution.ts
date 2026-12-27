@@ -114,6 +114,20 @@ function readAttributionFromUrl(): Record<string, string> {
   return out;
 }
 
+/**
+ * מעביר את מקור ההגעה לקישור הרשמה ב-event.k8now.com.
+ * שמות k8_* ולא utm_* כדי לא לדרוס את ייחוס הסשן ב-GA4.
+ */
+export function withAttribution(url: string): string {
+  const attribution = readAttributionFromUrl();
+  const target = new URL(url);
+  for (const key of ['utm_source', 'utm_medium', 'utm_campaign'] as const) {
+    if (attribution[key]) target.searchParams.set(key.replace('utm_', 'k8_'), attribution[key]);
+  }
+  if (attribution.fbclid) target.searchParams.set('fbclid', attribution.fbclid);
+  return target.toString();
+}
+
 export function configureOrigamiFields(): void {
   const w = window as WindowWithOrigami;
   w.ORIGAMI_FORMS = w.ORIGAMI_FORMS || ({} as OrigamiGlobal);
