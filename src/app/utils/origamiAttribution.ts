@@ -13,6 +13,8 @@ margin:0!important;padding:0!important;opacity:0!important;pointer-events:none!i
 input[name='utm_source'],input[name='utm_medium'],input[name='utm_campaign'],input[name='utm_content'],input[name='utm_term'],
 input[name='gclid'],input[name='fbclid'],select[name='utm_source'],select[name='utm_medium'],select[name='utm_campaign'],
 select[name='utm_content'],select[name='utm_term']{display:none!important}
+/* Origami sets a 320px minimum on field groups, which clips the form on narrow phones */
+.field_group,.form_data_element_wrap{min-width:0!important}
 `;
 
 const ATTRIBUTION_STORAGE_KEY = 'origami_attribution_v1';
