@@ -43,11 +43,6 @@
 .lp2-card-art { display: flex; align-items: center; justify-content: center; background: #dfe6d3; color: #2a4332; }
 .lp2-card > div:last-child { padding: 24px; }
 
-.lp2-tax { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; background: #2a4332; color: #f6f0e3; border-radius: 28px; padding: clamp(28px, 4vw, 48px); }
-.lp2 .lp2-tax h2 { text-align: right; margin-bottom: 10px; }
-.lp2-tax p { font-size: 19px; }
-.lp2-tax small { display: block; margin-top: 10px; font-size: 14px; color: #cfe0d5; }
-
 .lp2-video { position: relative; max-width: 860px; margin: 0 auto 24px; aspect-ratio: 16 / 9; border-radius: 24px; overflow: hidden; background: #1a2a20 url('/testimonials-bg-1400.avif') center / cover; }
 .lp2-video iframe { width: 100%; height: 100%; border: 0; }
 .lp2-video button { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 80px; height: 80px; border: 0; border-radius: 50%; background: #f6f0e3; color: #2a4332; cursor: pointer; display: flex; align-items: center; justify-content: center; }
@@ -60,10 +55,66 @@
 .lp2 details[open] summary::after { content: '−'; }
 .lp2 details p { padding-bottom: 22px; color: #43554a; }
 
-.lp2-meetups { display: flex; flex-wrap: wrap; gap: 24px; }
-.lp2-meetups article { flex: 1 1 340px; background: #fffaf0; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-.lp2-meetups span { background: #dfe6d3; color: #2a4332; border-radius: 999px; padding: 4px 14px; font-size: 14px; font-weight: 700; }
-.lp2-meetups .lp2-btn { margin-top: auto; }
+.lp2 .lp2-lead { max-width: 620px; margin: -16px auto 32px; text-align: center; font-size: 19px; }
+
+/* מחשבון */
+.lp2-calc { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 920px; margin: 0 auto; align-items: stretch; }
+.lp2-calc form { background: #fffaf0; color: #1e2d27; border-radius: 24px; padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: 26px; }
+.lp2-calc fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.lp2-calc legend { font-size: 18px; font-weight: 700; margin-bottom: 10px; padding: 0; }
+.lp2-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #dfe6d3; border-radius: 14px; padding: 4px; margin-bottom: 10px; }
+.lp2-seg input { position: absolute; opacity: 0; }
+.lp2-seg label { position: relative; }
+.lp2-seg span { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 11px; cursor: pointer; font-weight: 700; }
+.lp2-seg input:checked + span { background: #2a4332; color: #f6f0e3; }
+.lp2-seg input:focus-visible + span { outline: 3px solid #9a5230; outline-offset: 1px; }
+.lp2-calc input[type='number'] { width: 100%; min-height: 52px; border: 1.5px solid #a9b6a4; border-radius: 14px; background: #fff; color: #1e2d27; font: inherit; font-size: 20px; padding: 8px 14px; }
+.lp2-calc input:focus-visible, .lp2-calc button:focus-visible, .lp2-calc summary:focus-visible, .lp2-dates a:focus-visible { outline: 3px solid #9a5230; outline-offset: 2px; }
+.lp2-money { position: relative; }
+.lp2-money span { position: absolute; inset-inline-end: 44px; top: 50%; transform: translateY(-50%); color: #43554a; pointer-events: none; }
+.lp2-stepper { display: flex; align-items: center; gap: 8px; }
+.lp2-stepper button { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #2a4332; background: transparent; color: #2a4332; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.lp2-stepper button:disabled { opacity: 0.35; cursor: default; }
+.lp2-stepper output { min-width: 48px; text-align: center; font-size: 24px; font-weight: 700; }
+.lp2-ages { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; margin-top: 16px; font-size: 15px; }
+.lp2-ages input { margin-top: 4px; }
+.lp2-ages small { grid-column: 1 / -1; color: #43554a; }
+.lp2-slip { background: #f6f0e3; color: #1e2d27; border-radius: 24px; padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 18px; min-height: 280px; }
+.lp2 .lp2-slip h3 { margin: 0; font-size: 19px; }
+.lp2 .lp2-slip-main { font-size: clamp(36px, 4.6vw, 54px); font-weight: 900; line-height: 1.1; color: #9a5230; font-variant-numeric: tabular-nums; }
+.lp2-slip-main span { display: block; font-size: 18px; font-weight: 500; color: #1e2d27; }
+.lp2 .lp2-slip-line { width: 100%; border-block: 1px dashed #a9b6a4; padding-block: 14px; display: flex; flex-direction: column; gap: 2px; }
+.lp2-slip-line bdi { font-size: 24px; font-weight: 700; }
+.lp2 .lp2-slip-note { font-size: 14px; color: #43554a; }
+.lp2 .lp2-slip-empty { color: #43554a; font-size: 18px; max-width: 260px; }
+.lp2 .lp2-slip-error { color: #912929; }
+.lp2-calc-terms { grid-column: 1 / -1; font-size: 14px; color: #cfe0d5; }
+.lp2 .lp2-calc-terms details { background: transparent; padding: 0; margin: 0; }
+.lp2 .lp2-calc-terms summary { min-height: 44px; font-size: 15px; justify-content: flex-start; }
+.lp2 .lp2-calc-terms summary::after { color: inherit; font-size: 22px; }
+.lp2 .lp2-calc-terms details p { color: inherit; padding-bottom: 10px; }
+.lp2-calc-terms a { color: #f6f0e3; }
+
+/* תאריכי מפגשים */
+.lp2-dates { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.lp2-dates a { height: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px; background: #f6f0e3; border: 2px solid #2a4332; border-radius: 18px; overflow: hidden; color: #1e2d27; text-decoration: none; padding-bottom: 14px; transition: background-color 0.15s; }
+.lp2-dates .lp2-date-month { align-self: stretch; text-align: center; background: #2a4332; color: #f6f0e3; font-weight: 700; padding: 8px 4px; }
+.lp2-dates strong { font-size: 56px; line-height: 1.1; font-weight: 900; }
+.lp2-dates em { font-style: normal; font-size: 13px; font-weight: 700; color: #9a5230; }
+.lp2-dates .lp2-date-go { margin-top: auto; font-weight: 700; color: #9a5230; text-decoration: underline; text-underline-offset: 4px; }
+.lp2-dates a:hover { background: #dfe6d3; }
+.lp2 .lp2-dates-alt { margin: 28px auto 0; }
+.lp2-lead a { color: #9a5230; font-weight: 700; }
+
+@media (max-width: 900px) {
+  .lp2-dates { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 760px) {
+  .lp2-calc { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+  .lp2-dates { grid-template-columns: repeat(2, 1fr); }
+}
 
 @media (max-width: 760px) {
   .lp2-nav ul { display: none; }

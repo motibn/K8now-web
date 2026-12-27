@@ -21,7 +21,7 @@ export const Lp2Nav = () => (
           <li key={l.href}><a href={l.href}>{l.label}</a></li>
         ))}
       </ul>
-      <a className="lp2-btn lp2-btn-primary" href="#contact">להרשמה למפגש</a>
+      <a className="lp2-btn lp2-btn-primary" href="#meetups">להרשמה למפגש</a>
     </div>
   </nav>
 );

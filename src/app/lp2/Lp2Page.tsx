@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react';
 import { Briefcase, Home, Play, Sun, Users, Smile } from 'lucide-react';
 import { ContactForm } from '../components/ContactForm';
 import { setPageSEO } from '../utils/seo';
-import { CALCULATOR_URL, CARDS, FAQ, MEETUPS, PARTNER_LOGOS, PENDING_ANSWER } from './content';
+import { CARDS, FAQ, PARTNER_LOGOS, PENDING_ANSWER } from './content';
+import { Meetups } from './Meetups';
+import { TaxCalculator } from './TaxCalculator';
 import './lp2.css';
 
 const ICONS = { home: Home, kids: Smile, career: Briefcase, time: Sun, community: Users };
@@ -18,11 +20,10 @@ const LP2_SEO = {
 const VIDEO_SRC =
   'https://www.facebook.com/plugins/video.php?height=304&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F802159462564263%2F&show_text=false&width=560&t=0';
 
-/** כפתורי ההרשמה שחוזרים לאורך הדף */
+/** כפתור ההרשמה שחוזר לאורך הדף */
 const MeetupCta = () => (
   <div className="lp2-cta-row">
-    <a className="lp2-btn lp2-btn-primary" href="#contact">להרשמה למפגש</a>
-    <a className="lp2-btn lp2-btn-outline" href="#meetups">מה קורה במפגשים?</a>
+    <a className="lp2-btn lp2-btn-primary" href="#meetups">לבחירת תאריך למפגש</a>
   </div>
 );
 
@@ -53,7 +54,7 @@ export function Lp2Page() {
             וטבע עוצר נשימה בלב הגליל.
           </p>
           <div className="lp2-cta-row">
-            <a className="lp2-btn lp2-btn-primary" href="#contact">בואו נבדוק אם זה מתאים לכם</a>
+            <a className="lp2-btn lp2-btn-primary" href="#meetups">בואו נבדוק אם זה מתאים לכם</a>
             <a className="lp2-btn lp2-btn-outline" href="#life">גלו איך ייראו החיים שלכם כאן</a>
           </div>
         </div>
@@ -85,22 +86,15 @@ export function Lp2Page() {
         </div>
       </section>
 
-      <section id="tax" className="lp2-section">
+      <section id="tax" className="lp2-section lp2-dark">
         <div className="lp2-wrap">
-          <div className="lp2-tax">
-            <div>
-              <h2>ההזדמנות הכלכלית</h2>
-              <p>לתושבי קריית שמונה יש הטבות מס. בדקו במחשבון כמה זה יכול להיות אצלכם.</p>
-              <small>המחשבון נותן הערכה בלבד, לפי כללי 2026, ואינו ייעוץ מס.</small>
-            </div>
-            <a className="lp2-btn lp2-btn-cream" href={CALCULATOR_URL} target="_blank" rel="noopener noreferrer">
-              גלו כמה אתם יכולים לחסוך
-            </a>
-          </div>
+          <h2>כמה מס תוכלו לחסוך במעבר לקריית שמונה?</h2>
+          <p className="lp2-lead">מזינים שכר חודשי וגילי ילדים ומקבלים אומדן תוך רגע.</p>
+          <TaxCalculator />
         </div>
       </section>
 
-      <section id="stories" className="lp2-section lp2-dark">
+      <section id="stories" className="lp2-section">
         <div className="lp2-wrap">
           <h2>סיפורי מעבר אמיתיים</h2>
           <div className="lp2-video">
@@ -124,7 +118,7 @@ export function Lp2Page() {
         </div>
       </section>
 
-      <section id="faq" className="lp2-section lp2-light">
+      <section id="faq" className="lp2-section">
         <div className="lp2-wrap lp2-narrow">
           <h2>מה שחשוב לדעת לפני שמחליטים</h2>
           {FAQ.map((item) => (
@@ -136,26 +130,12 @@ export function Lp2Page() {
         </div>
       </section>
 
-      <section id="meetups" className="lp2-section">
-        <div className="lp2-wrap">
-          <h2>בואו להכיר מקרוב</h2>
-          <div className="lp2-meetups">
-            {MEETUPS.map((meetup) => (
-              <article key={meetup.title}>
-                <span>המועדים יפורסמו בקרוב</span>
-                <h3>{meetup.title}</h3>
-                <p>{meetup.text}</p>
-                <a className="lp2-btn lp2-btn-primary" href="#contact">עדכנו אותי</a>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Meetups />
 
       <ContactForm
         thankYouPath="/lp2/thank-you/"
-        headline="בואו נבדוק אם זה מתאים לכם"
-        subheadline="השאירו פרטים ונחזור אליכם לשיחה אישית, ללא התחייבות, עם המועדים הקרובים למפגשים."
+        headline="עוד לא בטוחים?"
+        subheadline="השאירו פרטים ונחזור אליכם לשיחה אישית, ללא התחייבות."
       />
     </div>
   );
