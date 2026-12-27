@@ -96,7 +96,13 @@
 .lp2-calc-terms a { color: #f6f0e3; }
 
 /* תאריכי מפגשים */
-.lp2-dates { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.lp2-meet-group { text-align: center; margin-top: 36px; }
+.lp2 .lp2-meet-group h3 { font-size: clamp(22px, 2.6vw, 28px); }
+.lp2 .lp2-meet-group > p { color: #43554a; margin-bottom: 18px; }
+.lp2-dates { list-style: none; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.lp2-dates li { width: 164px; }
+.lp2-meet-tlv .lp2-dates a { border-color: #9a5230; }
+.lp2-meet-tlv .lp2-dates .lp2-date-month { background: #9a5230; }
 .lp2-dates a { height: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px; background: #f6f0e3; border: 2px solid #2a4332; border-radius: 18px; overflow: hidden; color: #1e2d27; text-decoration: none; padding-bottom: 14px; transition: background-color 0.15s; }
 .lp2-dates .lp2-date-month { align-self: stretch; text-align: center; background: #2a4332; color: #f6f0e3; font-weight: 700; padding: 8px 4px; }
 .lp2-dates strong { font-size: 56px; line-height: 1.1; font-weight: 900; }
@@ -106,14 +112,12 @@
 .lp2 .lp2-dates-alt { margin: 28px auto 0; }
 .lp2-lead a { color: #9a5230; font-weight: 700; }
 
-@media (max-width: 900px) {
-  .lp2-dates { grid-template-columns: repeat(3, 1fr); }
-}
 @media (max-width: 760px) {
   .lp2-calc { grid-template-columns: 1fr; }
 }
 @media (max-width: 420px) {
-  .lp2-dates { grid-template-columns: repeat(2, 1fr); }
+  .lp2-dates { gap: 10px; }
+  .lp2-dates li { width: calc(50% - 5px); }
 }
 
 @media (max-width: 760px) {

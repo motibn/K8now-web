@@ -58,11 +58,27 @@ export const FAQ: { q: string; a?: string }[] = [
 ];
 
 /** מפגשי משפחות — מתוך "יומן כנסים" באוריגמי. תאריך שעבר מוסתר אוטומטית */
-export const MEETUPS = [
-  { date: '2027-01-08', url: 'https://event.k8now.com/r/--080127' },
-  { date: '2027-01-15', url: 'https://event.k8now.com/r/--1501' },
-  { date: '2027-01-29', url: 'https://event.k8now.com/r/--2901' },
-  { date: '2027-02-12', url: 'https://event.k8now.com/r/--1202' },
-  { date: '2027-02-19', url: 'https://event.k8now.com/r/--1902' },
-  { date: '2027-02-26', url: 'https://event.k8now.com/r/--2602' },
-];
+export const MEETUP_GROUPS = [
+  {
+    city: 'tlv',
+    title: 'מפגש היכרות בתל אביב',
+    text: 'ערב היכרות עם העיר ועם הצוות, ומקום לכל השאלות לפני שמצפינים.',
+    dates: [
+      { date: '2027-01-25', url: 'https://event.k8now.com/r/--2501--' },
+      { date: '2027-02-15', url: 'https://event.k8now.com/r/--1502' },
+    ],
+  },
+  {
+    city: 'k8',
+    title: 'ביקור חווייתי בקריית שמונה',
+    text: 'באים לראות מקרוב: את העיר, את הסביבה ואת האנשים.',
+    dates: [
+      { date: '2027-01-08', url: 'https://event.k8now.com/r/--080127' },
+      { date: '2027-01-15', url: 'https://event.k8now.com/r/--1501' },
+      { date: '2027-01-29', url: 'https://event.k8now.com/r/--2901' },
+      { date: '2027-02-12', url: 'https://event.k8now.com/r/--1202' },
+      { date: '2027-02-19', url: 'https://event.k8now.com/r/--1902' },
+      { date: '2027-02-26', url: 'https://event.k8now.com/r/--2602' },
+    ],
+  },
+] as const;
