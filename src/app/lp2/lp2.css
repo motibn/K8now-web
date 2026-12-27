@@ -1,11 +1,12 @@
 .lp2, .lp2-nav { font-family: 'Fb Tamlil', 'Heebo', Arial, sans-serif; color: #1e2d27; }
-.lp2 section[id] { scroll-margin-top: 76px; }
+.lp2 section[id] { scroll-margin-top: 92px; }
 .lp2-wrap { max-width: 1200px; margin: 0 auto; padding-inline: 24px; }
 .lp2-narrow { max-width: 840px; }
 
 .lp2-nav { position: sticky; top: 0; z-index: 100; background: rgba(246, 240, 227, 0.96); border-bottom: 1px solid rgba(42, 67, 50, 0.1); }
-.lp2-nav > div { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
-.lp2-nav strong { font-size: 22px; font-weight: 900; color: #2a4332; }
+.lp2-nav > div { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 84px; }
+.lp2-nav-logo { display: flex; flex-shrink: 0; }
+.lp2-nav-logo img { height: clamp(48px, 5.5vw, 64px); width: auto; display: block; }
 .lp2-nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
 .lp2-nav ul a { color: #1e2d27; text-decoration: none; }
 .lp2-nav .lp2-btn { padding: 10px 20px; font-size: 15px; }
@@ -21,7 +22,7 @@
 .lp2-cta-row { display: flex; flex-wrap: wrap; gap: 14px; }
 .lp2-section .lp2-cta-row { justify-content: center; margin-top: 40px; }
 
-.lp2-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 56px; padding-block: 48px 56px; }
+.lp2-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 56px; padding-block: 28px 56px; }
 .lp2-hero-text { flex: 1 1 440px; display: flex; flex-direction: column; gap: 22px; }
 .lp2 h1 { margin: 0; font-size: clamp(42px, 6vw, 70px); font-weight: 900; line-height: 1.08; }
 .lp2 h1 span { display: block; color: #9a5230; }
@@ -29,8 +30,8 @@
 .lp2-hero-body { font-size: 19px; color: #43554a; max-width: 520px; }
 .lp2-hero-img { flex: 1 1 380px; min-width: 0; width: 100%; height: clamp(360px, 46vw, 540px); object-fit: cover; border-radius: 240px 240px 24px 24px; }
 
-.lp2-logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: clamp(20px, 4vw, 56px); padding-bottom: 40px; }
-.lp2-logos img { height: clamp(34px, 4.5vw, 52px); width: auto; max-width: 120px; object-fit: contain; }
+.lp2-logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: clamp(20px, 4vw, 56px); padding-top: 22px; }
+.lp2-logos img { height: clamp(40px, 5.5vw, 68px); width: auto; max-width: 150px; object-fit: contain; }
 
 .lp2-section { padding-block: 72px; }
 .lp2-light { background: #fffaf0; }
@@ -75,8 +76,8 @@
 }
 
 /* תפריט בשורה אחת גם במסך צר */
-.lp2-nav strong, .lp2-nav .lp2-btn { white-space: nowrap; }
+.lp2-nav .lp2-btn { white-space: nowrap; }
 @media (max-width: 420px) {
-  .lp2-nav strong { font-size: 19px; }
+  .lp2-nav-logo img { height: 46px; }
   .lp2-nav .lp2-btn { padding: 8px 14px; font-size: 14px; min-height: 44px; }
 }

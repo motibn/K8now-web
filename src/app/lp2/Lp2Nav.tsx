@@ -10,7 +10,12 @@ const LINKS = [
 export const Lp2Nav = () => (
   <nav className="lp2-nav" aria-label="ניווט ראשי">
     <div className="lp2-wrap">
-      <strong>הבחירה הצפונית</strong>
+      <a href="#top" className="lp2-nav-logo">
+        <picture>
+          <source srcSet="/brand-logo.webp" type="image/webp" />
+          <img src="/brand-logo.png" alt="הבחירה הצפונית - קריית שמונה" width={612} height={175} />
+        </picture>
+      </a>
       <ul>
         {LINKS.map((l) => (
           <li key={l.href}><a href={l.href}>{l.label}</a></li>

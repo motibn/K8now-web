@@ -34,7 +34,13 @@ export function Lp2Page() {
   }, []);
 
   return (
-    <div className="lp2">
+    <div id="top" className="lp2">
+      <div className="lp2-logos lp2-wrap">
+        {PARTNER_LOGOS.map((logo) => (
+          <img key={logo.img} src={logo.img} alt={logo.alt} />
+        ))}
+      </div>
+
       <header className="lp2-hero lp2-wrap">
         <div className="lp2-hero-text">
           <h1>
@@ -53,12 +59,6 @@ export function Lp2Page() {
         </div>
         <img className="lp2-hero-img" src="/lp2/hero.webp" alt="משפחה צעירה עם שני ילדים קטנים בטיול" fetchPriority="high" />
       </header>
-
-      <div className="lp2-logos lp2-wrap">
-        {PARTNER_LOGOS.map((logo) => (
-          <img key={logo.img} src={logo.img} alt={logo.alt} />
-        ))}
-      </div>
 
       <section id="life" className="lp2-section lp2-light">
         <div className="lp2-wrap">
