@@ -41,3 +41,9 @@ select[name='utm_content'],
 select[name='utm_term'] {
   display: none !important;
 }
+
+/* Origami sets a 320px minimum on field groups, which clips the form on narrow phones. */
+.field_group,
+.form_data_element_wrap {
+  min-width: 0 !important;
+}

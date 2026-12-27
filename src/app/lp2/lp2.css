@@ -81,7 +81,9 @@
 .lp2-ages small { grid-column: 1 / -1; color: #43554a; }
 .lp2-slip { background: #f6f0e3; color: #1e2d27; border-radius: 24px; padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 18px; min-height: 280px; }
 .lp2 .lp2-slip h3 { margin: 0; font-size: 19px; }
-.lp2 .lp2-slip-main { font-size: clamp(36px, 4.6vw, 54px); font-weight: 900; line-height: 1.1; color: #9a5230; font-variant-numeric: tabular-nums; }
+.lp2-slip { container-type: inline-size; }
+.lp2-slip-main bdi { white-space: nowrap; }
+.lp2 .lp2-slip-main { font-size: clamp(28px, 13cqi, 54px); font-weight: 900; line-height: 1.1; color: #9a5230; font-variant-numeric: tabular-nums; }
 .lp2-slip-main span { display: block; font-size: 18px; font-weight: 500; color: #1e2d27; }
 .lp2 .lp2-slip-line { width: 100%; border-block: 1px dashed #a9b6a4; padding-block: 14px; display: flex; flex-direction: column; gap: 2px; }
 .lp2-slip-line bdi { font-size: 24px; font-weight: 700; }
