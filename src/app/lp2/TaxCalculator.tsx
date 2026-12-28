@@ -101,7 +101,7 @@ export function TaxCalculator() {
             </p>
             {noSaving && <p className="lp2-slip-note">לפי הנתונים שהוזנו אין מס הכנסה לשלם, ולכן אין חיסכון נוסף.</p>}
             {isNet && <p className="lp2-slip-note">הזנתם נטו, ולכן גם הברוטו חושב לפי הנחות ולא לפי תלוש.</p>}
-            <a className="lp2-btn lp2-btn-primary" href="#meetups">בואו להכיר את העיר</a>
+            <a className="lp2-btn lp2-btn-primary" href="#contact">רוצים לבדוק איך נראה המעבר שלכם? דברו איתנו</a>
           </>
         ) : (
           <p className={outOfRange ? 'lp2-slip-empty lp2-slip-error' : 'lp2-slip-empty'}>{hint}</p>

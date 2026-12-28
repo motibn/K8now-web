@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Briefcase, Home, Play, Sun, Users, Smile } from 'lucide-react';
+import { Briefcase, Home, Play, Sun, Users, Smile, Wallet } from 'lucide-react';
 import { ContactForm } from '../components/ContactForm';
 import { setPageSEO } from '../utils/seo';
 import { CARDS, FAQ, PARTNER_LOGOS, PENDING_ANSWER } from './content';
@@ -7,7 +7,7 @@ import { Meetups } from './Meetups';
 import { TaxCalculator } from './TaxCalculator';
 import './lp2.css';
 
-const ICONS = { home: Home, kids: Smile, career: Briefcase, time: Sun, community: Users };
+const ICONS = { home: Home, kids: Smile, career: Briefcase, time: Sun, community: Users, money: Wallet };
 
 const LP2_SEO = {
   title: 'יותר מקום למשפחה, יותר זמן לחיים | קריית שמונה',
@@ -45,17 +45,16 @@ export function Lp2Page() {
       <header className="lp2-hero lp2-wrap">
         <div className="lp2-hero-text">
           <h1>
-            יותר מקום למשפחה,
+            יותר מקום למשפחה.
             <span>יותר זמן לחיים.</span>
           </h1>
-          <p className="lp2-hero-sub">בואו איתנו לקריית שמונה.</p>
           <p className="lp2-hero-body">
-            גלו איך יכולים להיראות החיים שלכם בעיר שמחברת בין הזדמנות כלכלית, חינוך איכותי, קהילה מדהימה
-            וטבע עוצר נשימה בלב הגליל.
+            בית מרווח יותר, חינוך שמעניק לילדים הזדמנות לגדול ולגלות, קריירה מתפתחת, טבע ליד הבית וקהילה
+            שאתם חלק ממנה. בקריית שמונה אפשר לבנות חיים חדשים, ולצד זה לקחת חלק בצמיחתו של הגליל.
           </p>
           <div className="lp2-cta-row">
-            <a className="lp2-btn lp2-btn-primary" href="#meetups">בואו נבדוק אם זה מתאים לכם</a>
-            <a className="lp2-btn lp2-btn-outline" href="#life">גלו איך ייראו החיים שלכם כאן</a>
+            <a className="lp2-btn lp2-btn-primary" href="#meetups">בואו נבדוק מה מחכה לכם כאן</a>
+            <a className="lp2-btn lp2-btn-outline" href="#life">הכירו את החיים בקריית שמונה</a>
           </div>
         </div>
         <img className="lp2-hero-img" src="/lp2/hero.webp" alt="משפחה צעירה עם שני ילדים קטנים בטיול" fetchPriority="high" />
@@ -77,6 +76,9 @@ export function Lp2Page() {
                   <div>
                     <h3>{card.title}</h3>
                     <p>{card.text}</p>
+                    {'cta' in card && (
+                      <a className="lp2-btn lp2-btn-outline lp2-card-cta" href={card.cta.href}>{card.cta.label}</a>
+                    )}
                   </div>
                 </article>
               );
@@ -88,15 +90,15 @@ export function Lp2Page() {
 
       <section id="tax" className="lp2-section lp2-dark">
         <div className="lp2-wrap">
-          <h2>כמה מס תוכלו לחסוך במעבר לקריית שמונה?</h2>
-          <p className="lp2-lead">מזינים שכר חודשי וגילי ילדים ומקבלים אומדן תוך רגע.</p>
+          <h2>כמה כסף תוכלו להשאיר אצלכם בכל חודש?</h2>
+          <p className="lp2-lead">הזינו את השכר וגילאי הילדים וגלו מהו החיסכון המשוער במס הכנסה בעקבות מעבר לקריית שמונה.</p>
           <TaxCalculator />
         </div>
       </section>
 
       <section id="stories" className="lp2-section">
         <div className="lp2-wrap">
-          <h2>סיפורי מעבר אמיתיים</h2>
+          <h2>גם הם שאלו את עצמם את אותן שאלות</h2>
           <div className="lp2-video">
             {playing ? (
               <iframe
@@ -112,7 +114,7 @@ export function Lp2Page() {
             )}
           </div>
           <p className="lp2-story-text">
-            משפחות שכבר עשו את המעבר משתפות איך זה נראה באמת: מההתלבטות, דרך ההחלטה ועד החיים עצמם.
+            מה עושים עם העבודה? איפה הילדים ילמדו? איך מוצאים בית ומתחילים מחדש? הכירו את המשפחות שכבר בחרו בקריית שמונה, ושמעו מה באמת השתנה בחיים שלהן.
           </p>
           <MeetupCta />
         </div>
