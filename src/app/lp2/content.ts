@@ -64,7 +64,7 @@ export const MEETUP_GROUPS = [
     title: 'מפגש היכרות בתל אביב',
     text: 'שומעים על העיר, פוגשים את הצוות ושואלים כל מה שרוצים, לפני שמצפינים.',
     dates: [
-      { date: '2027-01-25', url: 'https://event.k8now.com/r/--2501--' },
+      { date: '2027-01-24', url: 'https://event.k8now.com/r/--2401--' },
       { date: '2027-02-15', url: 'https://event.k8now.com/r/--1502' },
     ],
   },
