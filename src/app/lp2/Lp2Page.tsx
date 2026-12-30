@@ -32,6 +32,8 @@ export function Lp2Page() {
 
   useEffect(() => {
     setPageSEO(LP2_SEO);
+    // הגעה מעמוד כתבה עם עוגן (/lp2#tax): הדף נבנה אחרי שהדפדפן כבר ניסה לגלול
+    if (window.location.hash) document.querySelector(window.location.hash)?.scrollIntoView();
   }, []);
 
   return (
@@ -76,6 +78,9 @@ export function Lp2Page() {
                   <div>
                     <h3>{card.title}</h3>
                     <p>{card.text}</p>
+                    {'article' in card && (
+                      <a className="lp2-card-more" href={card.article} aria-label={`קראו עוד: ${card.title}`}>קראו עוד</a>
+                    )}
                     {'cta' in card && (
                       <a className="lp2-btn lp2-btn-outline lp2-card-cta" href={card.cta.href}>{card.cta.label}</a>
                     )}

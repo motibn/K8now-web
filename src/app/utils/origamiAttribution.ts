@@ -112,6 +112,9 @@ function readAttributionFromUrl(): Record<string, string> {
   if (!out.utm_campaign && window.location.pathname.startsWith('/lp2')) {
     out.utm_campaign = 'lp2';
   }
+  if (!out.utm_campaign && window.location.pathname.startsWith('/articles/')) {
+    out.utm_campaign = `article-${window.location.pathname.split('/')[2]}`;
+  }
 
   return out;
 }

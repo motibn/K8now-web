@@ -20,6 +20,10 @@ import { KM } from './k8music/tokens';
 import { AdminRoutes } from './admin/AdminRoutes';
 import { Lp2Page } from './lp2/Lp2Page';
 import { Lp2Nav } from './lp2/Lp2Nav';
+import { ArticlePage } from './articles/ArticlePage';
+import { ArticlesNav } from './articles/ArticlesNav';
+import { ArticlesPage } from './articles/ArticlesPage';
+import { ARTICLES, articlePath } from './articles/data';
 import '../styles/hi-tech-fonts.css';
 
 // TikTok SVG icon (not in lucide-react)
@@ -112,10 +116,11 @@ const Footer = ({
               הדף
             </div>
             {(lp2 ? [
-              { label: 'החיים כאן', href: '#life' },
-              { label: 'הטבות מס', href: '#tax' },
-              { label: 'סיפורים', href: '#stories' },
-              { label: 'שאלות', href: '#faq' },
+              { label: 'החיים כאן', href: '/lp2#life' },
+              { label: 'הטבות מס', href: '/lp2#tax' },
+              { label: 'סיפורים', href: '/lp2#stories' },
+              { label: 'שאלות', href: '/lp2#faq' },
+              { label: 'כתבות', href: '/articles' },
               { label: 'מפגשים', href: '#meetups' },
               { label: 'צרו קשר', href: '#contact' },
             ] : [
@@ -304,7 +309,8 @@ function AppContent() {
   const isHiTech = location.pathname.startsWith('/hi-tech');
   const isK8Music = location.pathname.startsWith('/k8music');
   const isAdmin = location.pathname.startsWith('/admin');
-  const isLp2 = location.pathname.startsWith('/lp2');
+  const isArticles = location.pathname.startsWith('/articles');
+  const isLp2 = location.pathname.startsWith('/lp2') || isArticles;
 
   useEffect(() => {
     document.documentElement.setAttribute('dir', 'rtl');
@@ -428,7 +434,7 @@ function AppContent() {
         דלג לתוכן
       </a>
 
-      {isLp2 ? <Lp2Nav /> : <Navigation />}
+      {isArticles ? <ArticlesNav /> : isLp2 ? <Lp2Nav /> : <Navigation />}
 
       <main id="main-content" tabIndex={-1} style={{ position: 'relative', outline: 'none' }}>
         <Routes>
@@ -437,6 +443,10 @@ function AppContent() {
           <Route path="/thank-you/" element={<ThankYouLeadPage />} />
           <Route path="/lp2" element={<Lp2Page />} />
           <Route path="/lp2/thank-you" element={<ThankYouLeadPage variant="lp2" />} />
+          <Route path="/articles" element={<ArticlesPage />} />
+          {ARTICLES.map((a) => (
+            <Route key={a.slug} path={articlePath(a.slug)} element={<ArticlePage article={a} />} />
+          ))}
         </Routes>
       </main>
 

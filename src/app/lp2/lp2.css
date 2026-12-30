@@ -140,3 +140,5 @@
 }
 
 .lp2 .lp2-card-cta { margin-top: 16px; }
+
+.lp2 .lp2-card-more { display: block; width: fit-content; margin-top: 10px; padding-block: 6px; color: #9a5230; font-weight: 700; text-underline-offset: 4px; }

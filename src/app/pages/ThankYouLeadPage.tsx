@@ -23,6 +23,7 @@ function pushLeadConversionEvent(variant?: 'lp2'): void {
     event: variant === 'lp2' ? 'origami_lead_submit_lp2' : 'origami_lead_submit',
     form_source: 'origami',
     page_path: variant === 'lp2' ? '/lp2/thank-you/' : '/thank-you/',
+    article: new URLSearchParams(window.location.search).get('article') ?? '',
   });
 }
 

@@ -32,6 +32,49 @@ function spaPreviewFallback(): Plugin {
   }
 }
 
+/** עמוד HTML נפרד לכל כתבה: פייסבוק ווואטסאפ לא מריצים JS, ולכן הכותרת והתמונה חייבות להיות בקובץ */
+function articlePages(): Plugin {
+  return {
+    name: 'article-pages',
+    closeBundle() {
+      const read = (f: string) => JSON.parse(fs.readFileSync(path.resolve(__dirname, 'src/app/articles', f), 'utf8'))
+      const { articles, indexable } = read('articles.json')
+      const { hub } = read('meta.json')
+      const distDir = path.resolve(__dirname, 'dist')
+      const template = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8')
+      const site = 'https://www.k8now.com'
+      const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+      const pages = [
+        { route: 'articles', title: hub.title, description: hub.description, image: articles[0].og, alt: hub.heading },
+        ...articles.map((a: any) => ({
+          route: `articles/${a.slug}`, title: `${a.title} | הבחירה הצפונית`, description: a.lead, image: a.og, alt: a.alt,
+        })),
+      ]
+      for (const p of pages) {
+        const values: Record<string, string> = {
+          description: p.description, 'og:description': p.description, 'twitter:description': p.description,
+          'og:title': p.title, 'twitter:title': p.title, 'og:url': `${site}/${p.route}`,
+          'og:image': site + p.image, 'twitter:image': site + p.image, 'og:image:alt': p.alt,
+          'og:type': p.route === 'articles' ? 'website' : 'article',
+          robots: indexable ? 'index, follow' : 'noindex, nofollow',
+        }
+        const html = template
+          .replace(/<title>[^<]*<\/title>/, () => `<title>${esc(p.title)}</title>`)
+          .replace(/(<link rel="canonical" href=")[^"]*/, (_m, a) => a + `${site}/${p.route}`)
+          .replace(/(<meta (?:name|property)="([^"]+)" content=")([^"]*)/g, (m, a, key) => (key in values ? a + esc(values[key]) : m))
+          .replace(/\s*<link rel="preload" as="image" href="\/hero-1920\.avif"[^>]*>/, '')
+        fs.mkdirSync(path.join(distDir, p.route), { recursive: true })
+        fs.writeFileSync(path.join(distDir, p.route, 'index.html'), html)
+      }
+      const sitemap = path.join(distDir, 'sitemap.xml')
+      if (indexable && fs.existsSync(sitemap)) {
+        const urls = pages.map((p) => `  <url>\n    <loc>${site}/${p.route}</loc>\n  </url>\n`).join('')
+        fs.writeFileSync(sitemap, fs.readFileSync(sitemap, 'utf8').replace('</urlset>', urls + '</urlset>'))
+      }
+    },
+  }
+}
+
 /** Nginx סטטי בלי try_files לא משרת SPA — קובץ אמיתי בנתיב נותן index.html מהבילד */
 function copySpaRouteIndexHtml(routes: string[]): Plugin {
   return {
@@ -78,6 +121,7 @@ export default defineConfig({
       'admin/jobs',
       'admin/jobs/new',
     ]),
+    articlePages(),
     figmaAssetResolver(),
     // The React and Tailwind plugins are both required for Make, even if
     // Tailwind is not being actively used – do not remove them
