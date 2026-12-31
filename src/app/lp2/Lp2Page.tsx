@@ -12,9 +12,8 @@ const ICONS = { home: Home, kids: Smile, career: Briefcase, time: Sun, community
 const LP2_SEO = {
   title: 'יותר מקום למשפחה, יותר זמן לחיים | קריית שמונה',
   description: 'גלו איך יכולים להיראות החיים שלכם בקריית שמונה, בלב הגליל.',
-  canonical: 'https://www.k8now.com/lp2/',
-  // טיוטה: לא לאינדקס עד שהדף מאושר
-  robots: 'noindex, nofollow',
+  canonical: 'https://www.k8now.com/lp2',
+  robots: 'index, follow',
 } as const;
 
 const VIDEO_SRC =

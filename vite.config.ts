@@ -45,6 +45,12 @@ function articlePages(): Plugin {
       const site = 'https://www.k8now.com'
       const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
       const pages = [
+        // lp2: בלי קובץ משלו הדף מוגש עם ה-canonical של הדף הראשי
+        {
+          route: 'lp2', title: 'יותר מקום למשפחה, יותר זמן לחיים | קריית שמונה',
+          description: 'גלו איך יכולים להיראות החיים שלכם בקריית שמונה, בלב הגליל.',
+          image: '/og-image.png', alt: 'קריית שמונה',
+        },
         { route: 'articles', title: hub.title, description: hub.description, image: articles[0].og, alt: hub.heading },
         ...articles.map((a: any) => ({
           route: `articles/${a.slug}`, title: `${a.title} | הבחירה הצפונית`, description: a.lead, image: a.og, alt: a.alt,
