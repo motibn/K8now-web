@@ -49,7 +49,7 @@ export const ContactForm = ({
 
   useEffect(() => {
     configureOrigamiFields();
-    const stopIframeObserver = observeOrigamiIframe(origamiContainerRef.current);
+    const stopIframeObserver = observeOrigamiIframe(origamiContainerRef.current, thankYouPath);
     const onSuccess = (url: string) => {
       // Campaign pages must keep their own thank-you URL even if Origami returns a default
       navigateToThankYou(thankYouPath ?? url);

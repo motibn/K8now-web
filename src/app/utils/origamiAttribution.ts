@@ -237,8 +237,29 @@ export function injectOrigamiAttributionHideStyles(doc: Document): void {
   (doc.head || doc.documentElement).appendChild(style);
 }
 
+/**
+ * Origami redirects from inside its iframe with window.open(url, '_parent'), so the
+ * parent-window XHR hook never sees it. Route that call to the page's own thank-you URL.
+ */
+function overrideThankYouOpen(iframe: HTMLIFrameElement, thankYouPath: string): void {
+  const win = iframe.contentWindow as (Window & { __thankYouPatched?: boolean }) | null;
+  if (!win || win.__thankYouPatched) return;
+  const originalOpen = win.open.bind(win);
+  win.open = (url?: string | URL, target?: string, features?: string) => {
+    if (target === '_parent') {
+      navigateToThankYou(thankYouPath);
+      return null;
+    }
+    return originalOpen(url, target, features);
+  };
+  win.__thankYouPatched = true;
+}
+
 /** Origami iframe is same-origin (document.write) — inject hide CSS after render. */
-export function observeOrigamiIframe(container: HTMLElement | null): () => void {
+export function observeOrigamiIframe(
+  container: HTMLElement | null,
+  thankYouPath?: string,
+): () => void {
   if (!container) return () => {};
 
   const processed = new WeakSet<HTMLIFrameElement>();
@@ -249,6 +270,7 @@ export function observeOrigamiIframe(container: HTMLElement | null): () => void 
 
     const inject = () => {
       try {
+        if (thankYouPath) overrideThankYouOpen(iframe, thankYouPath);
         const doc = iframe.contentDocument;
         if (doc?.body) injectOrigamiAttributionHideStyles(doc);
       } catch {
