@@ -116,20 +116,20 @@ const Footer = ({
               הדף
             </div>
             {(lp2 ? [
-              { label: 'החיים כאן', href: '/lp2#life' },
-              { label: 'הטבות מס', href: '/lp2#tax' },
-              { label: 'סיפורים', href: '/lp2#stories' },
-              { label: 'שאלות', href: '/lp2#faq' },
+              { label: 'החיים כאן', href: '/#life' },
+              { label: 'הטבות מס', href: '/#tax' },
+              { label: 'סיפורים', href: '/#stories' },
+              { label: 'שאלות', href: '/#faq' },
               { label: 'כתבות', href: '/articles' },
               { label: 'מפגשים', href: '#meetups' },
               { label: 'צרו קשר', href: '#contact' },
             ] : [
-              { label: 'דף הבית', href: '/' },
-              { label: 'שאלות נפוצות', href: '/#faq' },
-              { label: 'סיפורים', href: '/#testimonials' },
-              { label: 'למה עכשיו', href: '/#why-now' },
-              { label: 'איך זה עובד', href: '/#process' },
-              { label: 'צרו קשר', href: '/#contact' },
+              { label: 'דף הבית', href: '/old' },
+              { label: 'שאלות נפוצות', href: '/old#faq' },
+              { label: 'סיפורים', href: '/old#testimonials' },
+              { label: 'למה עכשיו', href: '/old#why-now' },
+              { label: 'איך זה עובד', href: '/old#process' },
+              { label: 'צרו קשר', href: '/old#contact' },
             ]).map(({ label, href }) => (
               <div key={label} style={{ marginBottom: '8px' }}>
                 <a
@@ -310,7 +310,7 @@ function AppContent() {
   const isK8Music = location.pathname.startsWith('/k8music');
   const isAdmin = location.pathname.startsWith('/admin');
   const isArticles = location.pathname.startsWith('/articles');
-  const isLp2 = location.pathname.startsWith('/lp2') || isArticles;
+  const isLp2 = location.pathname === '/' || location.pathname.startsWith('/lp2') || isArticles;
 
   useEffect(() => {
     document.documentElement.setAttribute('dir', 'rtl');
@@ -438,7 +438,9 @@ function AppContent() {
 
       <main id="main-content" tabIndex={-1} style={{ position: 'relative', outline: 'none' }}>
         <Routes>
-          <Route path="/" element={<HomePage />} />
+          <Route path="/" element={<Lp2Page />} />
+          {/* הדף הקודם */}
+          <Route path="/old" element={<HomePage />} />
           <Route path="/thank-you" element={<ThankYouLeadPage />} />
           <Route path="/thank-you/" element={<ThankYouLeadPage />} />
           <Route path="/lp2" element={<Lp2Page />} />

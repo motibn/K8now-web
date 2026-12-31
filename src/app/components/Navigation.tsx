@@ -37,8 +37,8 @@ export const Navigation = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const goHomeAndScroll = (hash: string) => {
-    if (location.pathname !== '/') {
-      navigate('/');
+    if (!location.pathname.startsWith('/old')) {
+      navigate('/old');
       window.setTimeout(() => scrollToSection(hash), 80);
     } else {
       scrollToSection(hash);

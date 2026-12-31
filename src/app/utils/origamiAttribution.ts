@@ -109,7 +109,7 @@ function readAttributionFromUrl(): Record<string, string> {
   }
 
   // סימון לידים שהגיעו מ-/lp2 כשאין קמפיין בכתובת
-  if (!out.utm_campaign && window.location.pathname.startsWith('/lp2')) {
+  if (!out.utm_campaign && (window.location.pathname === '/' || window.location.pathname.startsWith('/lp2'))) {
     out.utm_campaign = 'lp2';
   }
   if (!out.utm_campaign && window.location.pathname.startsWith('/articles/')) {

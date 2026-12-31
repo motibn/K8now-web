@@ -12,7 +12,8 @@ const ContactForm = lazy(() => import('../components/ContactForm').then(module =
 
 export function HomePage() {
   useEffect(() => {
-    setPageSEO(HOME_SEO);
+    // הדף הקודם: נשמר בכתובת /old ומחוץ לחיפוש
+    setPageSEO({ ...HOME_SEO, canonical: 'https://www.k8now.com/old', robots: 'noindex, follow' });
   }, []);
 
   useEffect(() => {

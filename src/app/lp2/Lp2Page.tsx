@@ -10,9 +10,9 @@ import './lp2.css';
 const ICONS = { home: Home, kids: Smile, career: Briefcase, time: Sun, community: Users, money: Wallet };
 
 const LP2_SEO = {
-  title: 'יותר מקום למשפחה, יותר זמן לחיים | קריית שמונה',
-  description: 'גלו איך יכולים להיראות החיים שלכם בקריית שמונה, בלב הגליל.',
-  canonical: 'https://www.k8now.com/lp2',
+  title: 'הבחירה הצפונית | יותר מקום למשפחה, יותר זמן לחיים בקריית שמונה',
+  description: 'הבחירה הצפונית: גלו איך יכולים להיראות החיים שלכם בקריית שמונה, בלב הגליל. דיור, חינוך, קריירה, קהילה ומפגשי משפחות.',
+  canonical: 'https://www.k8now.com/',
   robots: 'index, follow',
 } as const;
 
