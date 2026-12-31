@@ -53,7 +53,9 @@
 .lp2 summary::-webkit-details-marker { display: none; }
 .lp2 summary::after { content: '+'; font-size: 28px; color: #9a5230; }
 .lp2 details[open] summary::after { content: '−'; }
-.lp2 details p { padding-bottom: 22px; color: #43554a; }
+.lp2 details p { padding-bottom: 22px; color: #43554a; white-space: pre-line; }
+.lp2 #faq summary { padding: 14px 0; line-height: 1.4; }
+.lp2 #faq summary::after { flex: none; }
 
 .lp2 .lp2-lead { max-width: 620px; margin: -16px auto 32px; text-align: center; font-size: 19px; }
 
